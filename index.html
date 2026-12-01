@@ -3402,6 +3402,64 @@ function migrarSetOutNovV1() {
   console.log('Migração set/out/nov 2026: contas +' + addC + ' (já existiam ' + jaC + '), receitas +' + addR + ' (já existiam ' + jaR + ').');
 }
 
+const CONTAS_2026_DEZ_PRELOAD = [
+  {id:1790000000162,chaveMig:"dez001",descricao:"Agropecuaria e material de cnstrução",categoria:"Ração",valor:1148.17,vencimento:"2026-11-23",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-23",valorPago:1148.17,contaPagamento:"BB",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000163,chaveMig:"dez002",descricao:"Aprovar",categoria:"Silagem",valor:906.00,vencimento:"2026-11-23",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-23",valorPago:906.00,contaPagamento:"BB",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000164,chaveMig:"dez003",descricao:"Pis e confins",categoria:"PIS/COFINS",valor:1499.78,vencimento:"2026-11-23",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-23",valorPago:1499.78,contaPagamento:"BB",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000165,chaveMig:"dez004",descricao:"Tarifa pacote de serviço bancário",categoria:"Despesas Bancárias",valor:265.60,vencimento:"2026-11-23",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-23",valorPago:265.60,contaPagamento:"BB",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000166,chaveMig:"dez005", forcar:true,descricao:"Serviço de terceiros durante 4 dias",categoria:"Serviços de Terceiros",valor:480.00,vencimento:"2026-11-23",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-23",valorPago:480.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000167,chaveMig:"dez006",descricao:"Manutenção cameras",categoria:"Manutenção e Conservação",valor:220.00,vencimento:"2026-11-23",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-23",valorPago:220.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000168,chaveMig:"dez007",descricao:"Boi na brasa(cafe)",categoria:"Diária de Viagens",valor:39.00,vencimento:"2026-11-24",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-24",valorPago:39.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000169,chaveMig:"dez008",descricao:"João Boquinha(refeição de  despeas de viagens)",categoria:"Despesas Diversas",valor:74.00,vencimento:"2026-11-24",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-24",valorPago:74.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000170,chaveMig:"dez009",descricao:"Agropecuaria Agrocultura",categoria:"Remédios - Outros",valor:1263.99,vencimento:"2026-11-24",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-24",valorPago:1263.99,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000171,chaveMig:"dez010",descricao:"telefone",categoria:"Telefone",valor:79.98,vencimento:"2026-11-24",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-24",valorPago:79.98,contaPagamento:"BB",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000172,chaveMig:"dez011",descricao:"Almoço e  duas jantas (gustavo)",categoria:"Despesas Diversas",valor:100.00,vencimento:"2026-11-25",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-25",valorPago:100.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000173,chaveMig:"dez012",descricao:"Hortifruti do toninho(mudas de verduras)",categoria:"Despesas Diversas",valor:6.00,vencimento:"2026-11-26",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-26",valorPago:6.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000174,chaveMig:"dez013",descricao:"Hotel Ibralandia",categoria:"Despesas Diversas",valor:290.00,vencimento:"2026-11-26",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-26",valorPago:290.00,contaPagamento:"BB",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000175,chaveMig:"dez014",descricao:"Limpeza hilux",categoria:"Manutenção de Veículos",valor:150.00,vencimento:"2026-11-27",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-27",valorPago:150.00,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"},
+  {id:1790000000176,chaveMig:"dez015",descricao:"Valeria( acendedor)",categoria:"Despesas Diversas",valor:46.83,vencimento:"2026-11-27",recorrencia:"Única",obs:"",status:"Paga",dataPagamento:"2026-11-27",valorPago:46.83,contaPagamento:"Caixa",criadaEm:"2026-12-01T00:00:00.000Z"}
+];
+const RECEITAS_2026_DEZ_PRELOAD = [
+  {id:'rec2026dez001',data:'2026-11-23',categoria:'Eucalipto / Madeira',descricao:"Venda de madeira--NF4678-- 27,02-- Alberto de Jesus Santos",valor:1080.80,status:'A Receber',conta:'',dataEmissao:'2026-11-23'},
+  {id:'rec2026dez002',data:'2026-11-23',categoria:'Outras Receitas',descricao:"Venda de leite 2,20 o litro , 1080 litros no total",valor:2376.00,status:'Recebido',conta:'Caixa',dataEmissao:'2026-11-23'},
+  {id:'rec2026dez003',data:'2026-11-25',categoria:'Eucalipto / Madeira',descricao:"Venda de madeira--NF4679-- 27,04-- Alberto de Jesus Santos",valor:1081.60,status:'A Receber',conta:'',dataEmissao:'2026-11-25'},
+  {id:'rec2026dez004',data:'2026-11-25',categoria:'Eucalipto / Madeira',descricao:"Venda de madeira--NF4680-- 21,56-- Alberto de Jesus Santos",valor:862.40,status:'A Receber',conta:'',dataEmissao:'2026-11-25'},
+  {id:'rec2026dez005',data:'2026-11-27',categoria:'Eucalipto / Madeira',descricao:"Venda de madeira--NF4681-- 25,50-- Alberto de Jesus Santos",valor:1020.00,status:'A Receber',conta:'',dataEmissao:'2026-11-27'},
+  {id:'rec2026dez006',data:'2026-11-30',categoria:'Eucalipto / Madeira',descricao:"Venda de madeira--NF4682-- 28,33-- Alberto de Jesus Santos",valor:1133.20,status:'A Receber',conta:'',dataEmissao:'2026-11-30'}
+];
+
+// Migração: despesas e receitas de 23-30/nov/2026 (planilha de dezembro). Idempotente por chaveMig + checagem de duplicidade.
+function migrarDezV1() {
+  const FLAG = 'fazenda_migr_dez_v1';
+  if (localStorage.getItem(FLAG)) return;
+  var tokens = function(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(function(w) { return w.length >= 4; }); };
+  var descParecida = function(x, y) { var B = tokens(y); return tokens(x).some(function(w) { return B.indexOf(w) >= 0; }); };
+  var baseC = contasPagar.slice(), usadasC = new Set(), addC = 0, jaC = 0;
+  CONTAS_2026_DEZ_PRELOAD.forEach(function(n) {
+    if (baseC.some(function(e) { return e.chaveMig === n.chaveMig; })) { jaC++; return; }
+    var idx = n.forcar ? -1 : baseC.findIndex(function(e, i) {
+      return !usadasC.has(i) && Math.abs((parseFloat(e.valor)||0) - n.valor) < 0.005 &&
+             (e.vencimento === n.vencimento || e.dataPagamento === n.dataPagamento) &&
+             (e.categoria === n.categoria || descParecida(e.descricao, n.descricao));
+    });
+    if (idx >= 0) { usadasC.add(idx); jaC++; } else { contasPagar.push(n); addC++; }
+  });
+  var baseR = receitas.slice(), usadasR = new Set(), addR = 0, jaR = 0;
+  RECEITAS_2026_DEZ_PRELOAD.forEach(function(n) {
+    if (baseR.some(function(e) { return e.id === n.id; })) { jaR++; return; }
+    var idx = baseR.findIndex(function(e, i) {
+      return !usadasR.has(i) && e.categoria === n.categoria && Math.abs((parseFloat(e.valor)||0) - n.valor) < 0.005 &&
+             (e.data === n.data || e.data === n.dataEmissao) && (e.descricao || '') === n.descricao;
+    });
+    if (idx >= 0) { usadasR.add(idx); jaR++; } else { receitas.push(n); addR++; }
+  });
+  reconstruirDespesas2026();
+  save();
+  saveContas();
+  localStorage.setItem(FLAG, '1');
+  console.log('Migração dez/2026: contas +' + addC + ' (já existiam ' + jaC + '), receitas +' + addR + ' (já existiam ' + jaR + ').');
+}
+
 function migrarAgostoV1() {
   const FLAG = 'fazenda_migr_agosto_v1';
   if (localStorage.getItem(FLAG)) return;
@@ -4451,7 +4509,7 @@ async function onLogin(user) {
       new Promise((_,rej) => setTimeout(() => rej(new Error('timeout')), 8000))
     ]);
     setSyncStatus('✓ Sincronizado');
-    try { migrarJunhoV5(); migrarCorrigeICMSJunho(); migrarJulhoV1(); migrarJulhoV2(); migrarJulhoV3(); migrarJulhoV4(); migrarReceitasJulhoV1(); migrarReceitasJulhoV2(); migrarAgostoV1(); migrarReceitasAgostoV1(); migrarJulhoV5(); migrarAgostoV2(); migrarSetembroV1(); migrarSetOutNovV1(); migrarTransferencias(); reconstruirDespesas2026(); save(); initDashboard(); renderDespesasTable(); atualizarBadgeContas(); renderDRE(); renderTransferencias(); } catch(e) {}
+    try { migrarJunhoV5(); migrarCorrigeICMSJunho(); migrarJulhoV1(); migrarJulhoV2(); migrarJulhoV3(); migrarJulhoV4(); migrarReceitasJulhoV1(); migrarReceitasJulhoV2(); migrarAgostoV1(); migrarReceitasAgostoV1(); migrarJulhoV5(); migrarAgostoV2(); migrarSetembroV1(); migrarSetOutNovV1(); migrarDezV1(); migrarTransferencias(); reconstruirDespesas2026(); save(); initDashboard(); renderDespesasTable(); atualizarBadgeContas(); renderDRE(); renderTransferencias(); } catch(e) {}
   } catch(e) {
     setSyncStatus(e.message === 'timeout' ? '⚠ Servidor lento' : '⚠ Sem conexao');
   }
